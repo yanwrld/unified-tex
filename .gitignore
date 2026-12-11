@@ -333,3 +333,9 @@ auto/*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
+
+## Project
+# Private workspace: guides built from real course material, samples, reviews.
+/local/
+# Built PDFs (course material may be copyrighted; examples are rebuilt on demand)
+*.pdf

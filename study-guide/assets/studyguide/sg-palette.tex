@@ -1,0 +1,49 @@
+% sg-palette.tex -- one colour set per layout. Colour is for FILLS and LINES only; all text is ink
+% (white only on the dark survey banners and cover). Every role has a -soft fill and a mid tone for lines.
+%
+%   role      concept (Fluorescent)   survey (Refresh-Bright)      applied (Friendly)
+%   accent    Mild Blue Green         Mild Lavender                Mild Dark Gray        structure: banners, headings, methods
+%   key       Mild Blue               Mild Summer Green            Mild Cyan             key results; figure series 1
+%   pitfall   Mild Pink               Mild Marigold                Mild Coral Pink       pitfalls; figure series 2
+%   exam      Mild Orange             Mild Fuchsia                 Mild Apricot          exam preparation, frequency dots
+%   mark      Mild Yellow             Mild Citrus Green            Mild Lemon Yellow     spare (never text or answers)
+%
+% Swatch hex values (the palette sheet): concept 9ECFC8 8FD3EC FFB3D9 FFDDB3 F8F0A0;
+% survey 686BB2 62C5B4 F26B50 F2BAE0 EDE56A; applied 8D8A86 78D0E2 FFB2B9 FBB573 FAF486.
+% Light swatches are used as the -soft fill; dark swatches (survey lavender and marigold, applied gray) are the
+% mid tone and the -soft fill is a tint of them. Never reference raw colours outside this file.
+\definecolor{sg-ink}{HTML}{232322}          % all text
+\colorlet{sg-muted}{sg-ink}                 % secondary text is ink too (hierarchy by size/italic)
+\definecolor{sg-line}{HTML}{8C8B85}         % axes, guides, leader lines in figures
+\definecolor{sg-rule}{HTML}{D3D1C7}         % hairlines, neutral frames
+\definecolor{sg-panel}{HTML}{F5F5F2}        % neutral fill ("why it works")
+\ifsg@survey
+  % Refresh-Bright
+  \definecolor{sg-accent}{HTML}{686BB2}      \colorlet{sg-accent-soft}{sg-accent!32!white}     % Mild Lavender
+  \definecolor{sg-key-soft}{HTML}{62C5B4}    \definecolor{sg-key}{HTML}{3FA08F}                % Mild Summer Green
+  \definecolor{sg-pitfall}{HTML}{E2502F}     \colorlet{sg-pitfall-soft}{sg-pitfall!36!white}   % Mild Marigold
+  \definecolor{sg-exam-soft}{HTML}{F2BAE0}   \definecolor{sg-exam}{HTML}{D77EBF}               % Mild Fuchsia
+  \definecolor{sg-mark-soft}{HTML}{EDE56A}   \definecolor{sg-mark}{HTML}{C8BE3C}               % Mild Citrus Green
+\else\ifsg@applied
+  % Friendly
+  \definecolor{sg-accent}{HTML}{8D8A86}      \colorlet{sg-accent-soft}{sg-accent!24!white}     % Mild Dark Gray
+  \definecolor{sg-key-soft}{HTML}{78D0E2}    \definecolor{sg-key}{HTML}{3FA9C4}                % Mild Cyan
+  \definecolor{sg-pitfall-soft}{HTML}{FFB2B9}\definecolor{sg-pitfall}{HTML}{E07A85}            % Mild Coral Pink
+  \definecolor{sg-exam-soft}{HTML}{FBB573}   \definecolor{sg-exam}{HTML}{E58E3B}               % Mild Apricot
+  \definecolor{sg-mark-soft}{HTML}{FAF486}   \definecolor{sg-mark}{HTML}{CFC443}               % Mild Lemon Yellow
+\else
+  % Fluorescent (concept)
+  \definecolor{sg-accent-soft}{HTML}{9ECFC8} \definecolor{sg-accent}{HTML}{4E9C92}             % Mild Blue Green
+  \definecolor{sg-key-soft}{HTML}{8FD3EC}    \definecolor{sg-key}{HTML}{3FA9D1}                % Mild Blue
+  \definecolor{sg-pitfall-soft}{HTML}{FFB3D9}\definecolor{sg-pitfall}{HTML}{E86AA8}            % Mild Pink
+  \definecolor{sg-exam-soft}{HTML}{FFDDB3}   \definecolor{sg-exam}{HTML}{E8A257}               % Mild Orange
+  \definecolor{sg-mark-soft}{HTML}{F8F0A0}   \definecolor{sg-mark}{HTML}{CFC44A}               % Mild Yellow
+\fi\fi
+% Text on any fill is ink
+\colorlet{sg-accent-text}{sg-ink}\colorlet{sg-key-text}{sg-ink}\colorlet{sg-pitfall-text}{sg-ink}
+\colorlet{sg-exam-text}{sg-ink}\colorlet{sg-mark-text}{sg-ink}
+% Figure series (lines)
+\colorlet{sg-fig1}{sg-key}
+\colorlet{sg-fig2}{sg-pitfall}
+\colorlet{sg-fig3}{sg-accent}
+\colorlet{sg-fig4}{sg-exam}

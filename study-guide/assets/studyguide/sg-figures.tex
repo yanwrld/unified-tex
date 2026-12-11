@@ -1,0 +1,89 @@
+% sg-figures.tex -- shared TikZ / pgfplots kit. Use these styles; do not define colours in figures.
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathreplacing,fit,backgrounds,shapes.geometric}
+\pgfplotsset{compat=1.18}
+
+\tikzset{
+  every picture/.append style={font=\footnotesize, line cap=round, line join=round},
+  % generic
+  ax/.style={-{Stealth[length=1.8mm]}, line width=0.45pt, draw=sg-line},
+  crv/.style={line width=1.1pt, sg-fig1},  crv2/.style={line width=1.1pt, sg-fig2},
+  crv3/.style={line width=1.1pt, sg-fig3}, crv4/.style={line width=1.1pt, sg-fig4},
+  guide/.style={densely dashed, draw=sg-line, line width=0.4pt},
+  lead/.style={draw=sg-line, line width=0.35pt},
+  lbl/.style={font=\footnotesize}, sm/.style={font=\scriptsize},
+  note/.style={font=\scriptsize, text=sg-muted},
+  dot/.style={circle, fill=sg-ink, inner sep=0pt, minimum size=3pt},
+  % tag: a label that must sit on a line or curve; white halo keeps it legible (never colour small text)
+  tag/.style={fill=white, fill opacity=0.85, text opacity=1, inner sep=1.2pt},
+  vec/.style={-{Stealth[length=2.3mm]}, line width=1.05pt},
+  region/.style={fill=sg-accent-soft, draw=sg-accent, line width=0.8pt},
+  region3/.style={fill=sg-key-soft, draw=sg-key, line width=0.8pt},
+  region2/.style={fill=sg-pitfall-soft, draw=sg-pitfall, line width=0.8pt},
+  tile/.style={fill=sg-panel, rounded corners=\sgr{4}},
+  % mechanics drawing kit
+  member/.style={draw=sg-ink, line width=0.55pt, double=sg-panel, double distance=3.4pt},
+  memberA/.style={member, double=sg-accent-soft},
+  body/.style={draw=sg-ink, line width=0.6pt, fill=sg-panel},
+  hatchfill/.style={pattern=north east lines, pattern color=sg-ink!70},
+  dimline/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, line width=0.4pt},
+  load/.style={-{Stealth[length=2.3mm,width=1.6mm]}, line width=0.9pt},
+  moment/.style={-{Stealth[length=2mm]}, line width=0.8pt, sg-pitfall},
+  pinnode/.style={circle, draw=sg-ink, line width=0.6pt, fill=white, inner sep=0pt, minimum size=1.3mm},
+  pinsup/.pic={\draw[line width=0.6pt,fill=white] (0,0)--(-0.2,-0.32)--(0.2,-0.32)--cycle;
+      \fill[hatchfill] (-0.32,-0.32) rectangle (0.32,-0.44); \draw[line width=0.8pt] (-0.32,-0.32)--(0.32,-0.32);
+      \draw[fill=white,line width=0.6pt] (0,0) circle (0.06);},
+  rollsup/.pic={\draw[line width=0.6pt,fill=white] (0,0)--(-0.2,-0.26)--(0.2,-0.26)--cycle;
+      \draw[line width=0.5pt,fill=white] (-0.11,-0.32) circle (0.06) (0.11,-0.32) circle (0.06);
+      \fill[hatchfill] (-0.32,-0.38) rectangle (0.32,-0.5); \draw[line width=0.8pt] (-0.32,-0.38)--(0.32,-0.38);
+      \draw[fill=white,line width=0.6pt] (0,0) circle (0.06);},
+}
+% walls: \wallL{x}{y1}{y2} hatched on the left of x; \wallR on the right; \ceiling{x1}{x2}{y}; \groundline{x1}{x2}{y}
+\newcommand{\wallL}[3]{\fill[hatchfill] ({#1-0.16},#2) rectangle (#1,#3); \draw[line width=0.9pt] (#1,#2)--(#1,#3);}
+\newcommand{\wallR}[3]{\fill[hatchfill] (#1,#2) rectangle ({#1+0.16},#3); \draw[line width=0.9pt] (#1,#2)--(#1,#3);}
+\newcommand{\ceiling}[3]{\fill[hatchfill] (#1,#3) rectangle (#2,{#3+0.16}); \draw[line width=0.9pt] (#1,#3)--(#2,#3);}
+\newcommand{\groundline}[3]{\fill[hatchfill] (#1,{#3-0.16}) rectangle (#2,#3); \draw[line width=0.9pt] (#1,#3)--(#2,#3);}
+
+% \sgmatrix[options]{name}{rows} -- a cell grid with brackets; rows as {a,b,c},{d,e,f}
+% highlight cells with \sgcell{row}{col}{style} afterwards (0-indexed), e.g. lower/diag
+\tikzset{
+  mcell/.style={minimum size=0.6cm, inner sep=0pt, font=\footnotesize},
+  mlow/.style={fill=sg-key-soft, text=sg-key-text},
+  mdiag/.style={fill=sg-accent-soft, text=sg-accent-text},
+  mzero/.style={text=sg-muted},
+}
+% \sgmat{x,y}{label}{n}{row list}{style rule}: style rule is a macro of \r,\c returning a style name
+\newcommand{\sgmat}[5]{%
+  \begin{scope}[shift={(#1)}]
+  \foreach \row [count=\r from 0] in {#4}{
+    \foreach \v [count=\c from 0] in \row {
+      #5
+      \node[mcell, \cellstyle] at (\c*0.6,-\r*0.6) {$\v$};}}
+  \pgfmathsetmacro{\sg@w}{(#3-1)*0.6+0.32}\pgfmathsetmacro{\sg@h}{-(#3-1)*0.6-0.32}
+  \draw[sg-ink, line width=0.6pt] (-0.32,0.32) -- ++(-0.08,0) |- (-0.32,\sg@h);
+  \draw[sg-ink, line width=0.6pt] (\sg@w,0.32) -- ++(0.08,0) |- (\sg@w,\sg@h);
+  \node[font=\small] at ({(#3-1)*0.3},0.72) {#2};
+  \end{scope}}
+\newcommand{\cellplain}{\def\cellstyle{}}
+\newcommand{\celllower}{\ifnum\c<\r\def\cellstyle{mlow}\else\ifnum\c=\r\def\cellstyle{}\else\def\cellstyle{mzero}\fi\fi}
+\newcommand{\cellupper}{\ifnum\c=\r\def\cellstyle{mdiag}\else\ifnum\c<\r\def\cellstyle{mzero}\else\def\cellstyle{}\fi\fi}
+
+% pgfplots: "clean" axes for qualitative sketches, "plot" for numeric plots
+\pgfplotsset{
+  clean/.style={axis lines=left, axis line style={sg-line,-{Stealth[length=1.8mm]}}, scale only axis,
+    xtick=\empty, ytick=\empty, width=6.2cm, height=3.4cm,
+    label style={font=\footnotesize}, tick label style={font=\scriptsize, /pgf/number format/1000 sep={}},
+    every axis x label/.style={at={(current axis.right of origin)}, anchor=west, xshift=1pt},
+    every axis y label/.style={at={(current axis.above origin)}, anchor=south}},
+  plot/.style={axis lines=left, axis line style={sg-line}, tick style={sg-line},
+    label style={font=\footnotesize}, tick label style={font=\scriptsize, /pgf/number format/1000 sep={}}, width=7cm, height=4.2cm,
+    grid=none},
+}
+% shared axis styles for qualitative sketches with axes through the origin, stem plots, and a legend above the plot
+\pgfplotsset{
+  midaxis/.style={axis lines=middle, axis line style={sg-line,-{Stealth[length=1.6mm]}},
+    every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+    every axis y label/.style={at={(current axis.above origin)}, anchor=south}},
+  stem/.style={ycomb, sg-key, line width=1pt, mark=*, mark options={fill=sg-key, scale=0.7}},
+  toplegend/.style={legend style={at={(0.5,1.06)}, anchor=south, legend columns=-1, draw=none, font=\footnotesize,
+    /tikz/every even column/.append style={column sep=10pt}}},
+}

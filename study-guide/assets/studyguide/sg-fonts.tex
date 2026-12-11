@@ -1,0 +1,12 @@
+% sg-fonts.tex -- font pairings. Maths follows the text font in the sans guides.
+%   lmsans  : Latin Modern Sans body, sansmath maths (concept default)
+%   fira    : Fira Sans body (lining figures), mathastext maths in Fira (survey default)
+%   newcent : URW Century Schoolbook body, Computer Modern maths (applied default)
+\RequirePackage[T1]{fontenc}
+\RequirePackage{textcomp,amssymb}
+\def\sg@font@lmsans{\RequirePackage{lmodern}\renewcommand{\familydefault}{\sfdefault}\RequirePackage{sansmath}\AtBeginDocument{\sansmath}}
+\def\sg@font@fira{\RequirePackage{lmodern}\RequirePackage[sfdefault,lining,scale=0.96]{FiraSans}\RequirePackage[LGRgreek,defaultmathsizes]{mathastext}\AtBeginDocument{\let\varepsilon\epsilon}}
+\def\sg@font@newcent{\RequirePackage{lmodern}\RequirePackage{newcent}}
+\@ifundefined{sg@font@\sg@fontname}
+  {\ClassError{studyguide}{Unknown font=\sg@fontname}{Use lmsans, newcent or fira.}}
+  {\csname sg@font@\sg@fontname\endcsname}

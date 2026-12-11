@@ -1,0 +1,143 @@
+\guidepart{First part with a deliberately long title that must wrap cleanly}{Scope line with many items \sep lectures 1--12 \sep midterm 1 \sep the first lab \sep an appendix}
+\topic[weight=3, freq=6, lec={01--04}, label=st:a]{A topic whose title is long enough that it has to wrap onto a second line in headings and headers}
+Two sentences of opening prose. They stay short.
+
+\begin{definition}[A term with a rather long name that wraps]
+A definition whose body is long enough to wrap over several lines so that run-in headings and hanging text can be inspected for alignment and spacing in narrow columns.
+\end{definition}
+
+\begin{keyresult}[Named block]
+\begin{align*}
+\sigma_{\max}&=\frac{M_x\,y_{\max}}{I_x}+\frac{N}{A} && \annot{bending plus axial}\\
+\varepsilon_{x'}&=\varepsilon_x\cos^2\theta+\varepsilon_y\sin^2\theta && \annot{strain transformation}\\
+x&=\frac{-b\pm\sqrt{b^2-4ac}}{2a} && \annot{quadratic}
+\end{align*}
+Plain text after the formulas, with a bullet list:
+\begin{itemize}
+\item A condition under which the result holds, long enough to wrap onto a second line inside the box.
+\item A short one.
+\end{itemize}
+\end{keyresult}
+
+\begin{derivation}[Why it holds]
+Start from $\sum F=0$ and integrate: $\displaystyle\int_0^L w(z)\,dz=R_A+R_B$. Then substitute.
+\end{derivation}
+
+\begin{method}[A method with a long name that needs to wrap in the heading]
+\begin{enumerate}
+\item First step, long enough that it wraps to a second line so hanging indentation is visible to the reader.
+\item Second step with a display:
+\[ M(z)=\int_0^z V(s)\,ds \]
+\item Third step.
+\end{enumerate}
+\end{method}
+
+\begin{example}[2025 final, Q1(a), 8 marks]
+Find the value. Substituting,
+\begin{align*}
+x&=\frac{(3690)(0.900)}{16\times10^{6}}=\answer{\qty{0.208}{mm}}\\
+y&=\qty{2.77}{kN.m}, \qquad \phi=\ang{3.02}
+\end{align*}
+Then check the result against the limit: \(\answer{x<\qty{150}{\celsius}}\).
+\end{example}
+
+\begin{examnote}[Heading for the exam note]
+\begin{itemize}
+\item A truss with a hanging load (2025W1 final Q1), usually part (a) of a longer question.
+\item Another item with $\delta=FL/EA$.
+\end{itemize}
+\end{examnote}
+\begin{pitfall}[Heading for the pitfall]
+\begin{itemize}
+\item Use the actual member length in $\delta=FL/EA$, not the projected length.
+\end{itemize}
+\end{pitfall}
+
+%----------------------------------------------------------------------
+\topic[weight=2, freq=9, lec=05]{Frequency above the paper count}
+A topic whose \texttt{freq} exceeds \texttt{papers}; the chart must still fit.
+
+\sidefig{%
+\begin{keyresult}[Side result]
+\[ F=ma \]
+\[ \sum M=0 \]
+\end{keyresult}}{%
+\begin{tikzpicture}
+\draw[ax] (0,0) -- (3,0) node[right] {$x$};
+\draw[ax] (0,0) -- (0,2.4) node[above] {$y$};
+\draw[crv] (0,0) .. controls (1,2) and (2,2) .. (3,0.5);
+\fill[sg-pitfall] (1.5,1.5) circle (1.5pt) node[above,lbl] {peak};
+\end{tikzpicture}}{A side figure next to a key result box.}
+
+\fullfig{%
+\begin{tikzpicture}
+\begin{axis}[plot,width=7cm,height=4cm,xlabel={$t$},ylabel={$y$},toplegend]
+\addplot[crv,domain=0:6.28,samples=60]{sin(deg(x))};\addlegendentry{$\sin t$}
+\addplot[crv2,domain=0:6.28,samples=60]{cos(deg(x))};\addlegendentry{$\cos t$}
+\end{axis}
+\end{tikzpicture}}{A pgfplots figure with a legend above the axes.}
+
+\topic[weight=1]{A minor topic without freq or lecture}
+Only prose and one result.
+\begin{keyresult}
+\[ E=mc^2 \]
+\end{keyresult}
+
+\topic[weight=2, freq=2]{Wide table topic}
+\begin{compare}{L L r r L}
+\textbf{col one} & \textbf{col two} & \textbf{three} & \textbf{four} & \textbf{col five}\\\midrule
+alpha & a long cell that has to wrap over lines & 3 & 4 & another long cell with words\\
+beta & short & 30 & 40 & short\\
+\end{compare}
+\begin{notation}
+object & ours & also written\\
+Stress tensor & $\boldsymbol\sigma$ & $\tau_{ij}$\\
+\end{notation}
+
+%======================================================================
+\guidepart{Second part}{Lectures 13--20}
+\topic[weight=3, freq=3, lec={13--15}]{Subsections inside a topic}
+Intro.
+\subsection{A subsection}
+\begin{keyresult}
+\begin{align*}
+a&=b && \annot{one}\\
+c&=d && \annot{two}
+\end{align*}
+\end{keyresult}
+\subsection{Another subsection}
+\begin{method}
+\begin{enumerate}\item Do it.\end{enumerate}
+\end{method}
+
+\topic[weight=2, freq=4]{Long worked example}
+\begin{example}[2024 final, Q3, 20 marks]
+\begin{align*}
+a_1&=1+1=2\\ a_2&=2+2=4\\ a_3&=4+4=8\\ a_4&=8+8=16\\ a_5&=16+16=32\\ a_6&=32+32=64\\ a_7&=64+64=128\\
+a_8&=128+128=256\\ a_9&=256+256=512\\ a_{10}&=512+512=1024\\ a_{11}&=1024+1024=2048\\ a_{12}&=2048+2048=4096\\
+a_{13}&=4096+4096=8192\\ a_{14}&=8192+8192=16384\\ a_{15}&=16384+16384=32768\\ a_{16}&=32768+32768=65536\\
+a_{17}&=65536+65536=131072\\ a_{18}&=131072+131072=262144\\ a_{19}&=262144+262144=524288\\ a_{20}&=\answer{1048576}
+\end{align*}
+\end{example}
+
+\begin{selftest}[Second part]
+\qa{A question long enough that it wraps over more than one line in the narrow survey column, to test hanging indentation?}{An answer that is also long enough to wrap, with $\sigma=\frac{F}{A}$ and a second sentence.}
+\qa{Short question?}{Short.}
+\end{selftest}
+
+%======================================================================
+\guidepart{Third part}{Lectures 21--30}
+\topic[weight=2, freq=1]{Topic with only an example}
+\begin{example}[Lecture]
+Short. \(\answer{1}\)
+\end{example}
+\topic[weight=0]{Not examined}
+Marked as not tested. \nottested
+
+\guidepart{Fourth part}{Lectures 31--35}
+\topic[weight=2, freq=5, lec=31]{Fourth part topic}
+Text.\begin{pitfall}\begin{itemize}\item Only a pitfall, no exam note.\end{itemize}\end{pitfall}
+
+\guidepart{Fifth part}{Lectures 36--40}
+\topic[weight=3, freq=6, lec=36]{Fifth part topic}
+Text.\begin{examnote}\begin{itemize}\item Only an exam note, no pitfall.\end{itemize}\end{examnote}
